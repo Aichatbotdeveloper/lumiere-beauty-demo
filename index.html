@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumière Beauty Salon — South Yarra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    /* HOME-SPECIFIC */
+    .hero {
+      min-height: 100vh; margin-top: 72px;
+      display: grid; grid-template-columns: 1fr 1fr;
+    }
+    .hero-left {
+      background: var(--rose-pale); display: flex; flex-direction: column;
+      justify-content: center; padding: 80px 5vw 80px 6vw;
+    }
+    .hero-tag { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: var(--rose); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+    .hero-tag::before { content:''; width: 28px; height: 1px; background: var(--rose); }
+    .hero-h1 { font-family: var(--serif); font-size: clamp(2.6rem, 4.5vw, 4.2rem); font-weight: 400; color: var(--charcoal); line-height: 1.1; margin-bottom: 22px; }
+    .hero-h1 em { font-style: italic; color: var(--rose); }
+    .hero-p { font-size: 0.95rem; color: var(--mid); max-width: 420px; line-height: 1.85; margin-bottom: 38px; font-weight: 300; }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-trust { display: flex; gap: 32px; margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--border); }
+    .trust-item strong { display: block; font-family: var(--serif); font-size: 1.7rem; color: var(--rose); line-height: 1; }
+    .trust-item span { font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 4px; display: block; }
+    .hero-right { position: relative; overflow: hidden; }
+    .hero-right img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    .hero-badge { position: absolute; bottom: 36px; left: 32px; background: white; border-radius: 14px; padding: 16px 20px; box-shadow: 0 8px 32px rgba(42,34,32,0.12); display: flex; align-items: center; gap: 12px; }
+    .hero-badge-icon { width: 38px; height: 38px; background: var(--rose-lt); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+    .hero-badge strong { display: block; font-size: 0.85rem; color: var(--charcoal); font-weight: 600; }
+    .hero-badge span { font-size: 0.7rem; color: var(--muted); }
+
+    /* SERVICES STRIP */
+    .services-strip { padding: 80px 5vw; background: white; }
+    .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 56px; }
+    .service-card { text-align: center; padding: 36px 24px; border-radius: 16px; background: var(--cream); transition: transform 0.3s, box-shadow 0.3s, background 0.3s; cursor: pointer; }
+    .service-card:hover { transform: translateY(-5px); box-shadow: 0 12px 40px rgba(196,118,138,0.15); background: var(--rose-pale); }
+    .service-card-icon { width: 56px; height: 56px; background: var(--rose-lt); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; font-size: 1.4rem; }
+    .service-card h3 { font-family: var(--serif); font-size: 1.1rem; color: var(--charcoal); margin-bottom: 8px; }
+    .service-card p { font-size: 0.8rem; color: var(--mid); line-height: 1.7; }
+    .service-card-from { font-size: 0.72rem; color: var(--rose); font-weight: 600; margin-top: 12px; letter-spacing: 0.06em; }
+
+    /* ABOUT STRIP */
+    .about-strip { padding: 96px 5vw; background: var(--cream); }
+    .about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; max-width: 1100px; margin: 0 auto; }
+    .about-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .about-imgs img { width: 100%; object-fit: cover; border-radius: 12px; }
+    .about-imgs img:first-child { grid-row: span 2; height: 380px; }
+    .about-imgs img:nth-child(2), .about-imgs img:nth-child(3) { height: 180px; }
+    .about-text p { font-size: 0.9rem; color: var(--mid); line-height: 1.9; margin-top: 18px; }
+    .about-text .btn-rose { margin-top: 32px; }
+
+    /* MARQUEE */
+    .marquee { background: var(--rose); padding: 14px 0; overflow: hidden; }
+    .marquee-track { display: flex; white-space: nowrap; animation: marq 22s linear infinite; }
+    .marquee-track span { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.85); padding: 0 28px; }
+    .marquee-sep { color: rgba(255,255,255,0.4) !important; }
+    @keyframes marq { from{transform:translateX(0);}to{transform:translateX(-50%);} }
+
+    /* TESTIMONIALS */
+    .testimonials { padding: 96px 5vw; background: white; }
+    .test-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
+    .test-card { background: var(--rose-pale); border-radius: 16px; padding: 32px 28px; border-top: 2px solid var(--rose); }
+    .test-stars { color: var(--gold); font-size: 0.88rem; margin-bottom: 14px; }
+    .test-card blockquote { font-family: var(--serif); font-size: 1rem; font-style: italic; color: var(--charcoal); line-height: 1.72; margin-bottom: 20px; }
+    .test-author { display: flex; align-items: center; gap: 11px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .test-av { width: 36px; height: 36px; border-radius: 50%; background: var(--rose-lt); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 0.95rem; color: var(--rose); font-weight: 600; }
+    .test-name { font-size: 0.82rem; font-weight: 600; color: var(--charcoal); }
+    .test-role { font-size: 0.7rem; color: var(--muted); }
+
+    /* CTA */
+    .cta-band { background: linear-gradient(135deg, var(--rose-dk) 0%, var(--rose) 100%); padding: 96px 5vw; text-align: center; }
+    .cta-band h2 { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); color: white; margin-bottom: 14px; }
+    .cta-band h2 em { font-style: italic; color: rgba(255,255,255,0.8); }
+    .cta-band p { font-size: 0.92rem; color: rgba(255,255,255,0.72); max-width: 460px; margin: 0 auto 36px; line-height: 1.85; }
+    .cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-white { background: white; color: var(--rose); padding: 13px 30px; border-radius: 24px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; display: inline-block; transition: background 0.2s; }
+    .btn-white:hover { background: var(--rose-pale); }
+    .btn-outline-white { border: 1.5px solid rgba(255,255,255,0.5); color: white; padding: 12px 30px; border-radius: 24px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; display: inline-block; transition: border-color 0.2s; }
+    .btn-outline-white:hover { border-color: white; }
+
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { height: 400px; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .about-inner { grid-template-columns: 1fr; gap: 48px; }
+      .test-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .hero-trust { gap: 20px; }
+      .about-imgs img:first-child { height: 260px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="nav-brand">
+    <div class="nav-brand-name">Lumi<span>&egrave;re</span> Beauty</div>
+    <div class="nav-brand-tag">South Yarra &middot; Est. 2014</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Book Now</a>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+<nav class="mobile-nav" id="mobileNav">
+  <a href="index.html">Home</a>
+  <a href="services.html">Services</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact &amp; Book</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Award-Winning Beauty Salon</div>
+    <h1 class="hero-h1">Where Beauty<br>Meets <em>Confidence</em></h1>
+    <p class="hero-p">South Yarra's most loved beauty salon. Expert hair, skin, nails, lashes, and wellness treatments in a warm, welcoming space designed entirely for you.</p>
+    <div class="hero-btns">
+      <a href="contact.html" class="btn-rose">Book an Appointment</a>
+      <a href="services.html" class="btn-outline-rose">Explore Services</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item"><strong>10+</strong><span>Years in Business</span></div>
+      <div class="trust-item"><strong>4.97&#9733;</strong><span>Google Rating</span></div>
+      <div class="trust-item"><strong>8,400+</strong><span>Happy Clients</span></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=900&q=80&fit=crop&crop=top" alt="Lumière Beauty Salon" />
+    <div class="hero-badge">
+      <div class="hero-badge-icon">&#x1F338;</div>
+      <div><strong>New Client Offer</strong><span>15% off your first visit</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Hair</span><span class="marquee-sep">&bull;</span>
+    <span>Skin</span><span class="marquee-sep">&bull;</span>
+    <span>Nails</span><span class="marquee-sep">&bull;</span>
+    <span>Lashes</span><span class="marquee-sep">&bull;</span>
+    <span>Brows</span><span class="marquee-sep">&bull;</span>
+    <span>Massage</span><span class="marquee-sep">&bull;</span>
+    <span>Makeup</span><span class="marquee-sep">&bull;</span>
+    <span>Waxing</span><span class="marquee-sep">&bull;</span>
+    <span>Packages</span><span class="marquee-sep">&bull;</span>
+    <span>Gift Vouchers</span><span class="marquee-sep">&bull;</span>
+    <span>Hair</span><span class="marquee-sep">&bull;</span>
+    <span>Skin</span><span class="marquee-sep">&bull;</span>
+    <span>Nails</span><span class="marquee-sep">&bull;</span>
+    <span>Lashes</span><span class="marquee-sep">&bull;</span>
+    <span>Brows</span><span class="marquee-sep">&bull;</span>
+    <span>Massage</span><span class="marquee-sep">&bull;</span>
+    <span>Makeup</span><span class="marquee-sep">&bull;</span>
+    <span>Waxing</span><span class="marquee-sep">&bull;</span>
+    <span>Packages</span><span class="marquee-sep">&bull;</span>
+    <span>Gift Vouchers</span><span class="marquee-sep">&bull;</span>
+  </div>
+</div>
+
+<section class="services-strip">
+  <div class="sec-header reveal" style="text-align:center">
+    <div class="sec-label" style="text-align:center">Our Services</div>
+    <h2 class="sec-h2" style="text-align:center">Everything You Need<br>to <em>Feel Amazing</em></h2>
+    <div class="gold-line center"></div>
+  </div>
+  <div class="services-grid">
+    <a href="services.html" class="service-card reveal">
+      <div class="service-card-icon">&#x2702;&#xFE0F;</div>
+      <h3>Hair</h3>
+      <p>Cuts, colour, balayage, keratin, and extensions from our senior stylists.</p>
+      <div class="service-card-from">From $55</div>
+    </a>
+    <a href="services.html" class="service-card reveal">
+      <div class="service-card-icon">&#x2728;</div>
+      <h3>Skin</h3>
+      <p>Hydrafacials, chemical peels, LED therapy, and signature treatments.</p>
+      <div class="service-card-from">From $95</div>
+    </a>
+    <a href="services.html" class="service-card reveal">
+      <div class="service-card-icon">&#x1F48B;</div>
+      <h3>Brows &amp; Lashes</h3>
+      <p>Lash lifts, extensions, brow shaping, tinting, and lamination.</p>
+      <div class="service-card-from">From $28</div>
+    </a>
+    <a href="services.html" class="service-card reveal">
+      <div class="service-card-icon">&#x1F485;</div>
+      <h3>Nails</h3>
+      <p>Manicures, pedicures, gel, acrylics, extensions, and nail art.</p>
+      <div class="service-card-from">From $45</div>
+    </a>
+    <a href="services.html" class="service-card reveal">
+      <div class="service-card-icon">&#x1FA77;</div>
+      <h3>Waxing</h3>
+      <p>Full body, Brazilian, facial, and eyebrow waxing.</p>
+      <div class="service-card-from">From $18</div>
+    </a>
+    <a href="services.html" class="service-card reveal">
+      <div class="service-card-icon">&#x1F9D8;</div>
+      <h3>Massage</h3>
+      <p>Relaxation, deep tissue, hot stone, pregnancy, and couples massage.</p>
+      <div class="service-card-from">From $85</div>
+    </a>
+    <a href="services.html" class="service-card reveal">
+      <div class="service-card-icon">&#x1F484;</div>
+      <h3>Makeup</h3>
+      <p>Everyday, special occasion, bridal, and makeup lessons.</p>
+      <div class="service-card-from">From $95</div>
+    </a>
+    <a href="services.html" class="service-card reveal">
+      <div class="service-card-icon">&#x1F381;</div>
+      <h3>Packages</h3>
+      <p>Curated pamper packages combining our most popular services.</p>
+      <div class="service-card-from">From $295</div>
+    </a>
+  </div>
+</section>
+
+<section class="about-strip">
+  <div class="about-inner">
+    <div class="about-imgs reveal">
+      <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=500&q=80&fit=crop&crop=top" alt="Lumière Beauty interior" />
+      <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=500&q=80&fit=crop" alt="Hair styling" />
+      <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=500&q=80&fit=crop" alt="Nail service" />
+    </div>
+    <div class="about-text reveal">
+      <div class="sec-label">About Lumière</div>
+      <h2 class="sec-h2">A Salon Built on<br><em>Passion</em> and Expertise</h2>
+      <div class="gold-line"></div>
+      <p>Founded in 2014 by master stylist Isabelle Laurent, Lumière Beauty was built on the belief that every client deserves to feel genuinely seen, heard, and transformed. A decade later, our team of 14 specialists brings that same philosophy to every appointment.</p>
+      <p>From our sunlit treatment rooms to the warm cup of tea waiting when you arrive, every detail of the Lumière experience is designed to make you feel at home — and leave feeling extraordinary.</p>
+      <a href="about.html" class="btn-rose">Meet Our Team</a>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="sec-header reveal" style="text-align:center">
+    <div class="sec-label" style="text-align:center">Client Love</div>
+    <h2 class="sec-h2" style="text-align:center">What Our Clients<br><em>Are Saying</em></h2>
+    <div class="gold-line center"></div>
+  </div>
+  <div class="test-grid">
+    <div class="test-card reveal">
+      <div class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <blockquote>"The best salon experience I have had in Melbourne. Isabelle understood exactly what I wanted for my balayage and the result was even better than the inspiration photos I brought in. I will not go anywhere else."</blockquote>
+      <div class="test-author"><div class="test-av">SC</div><div><div class="test-name">Sophie C.</div><div class="test-role">Balayage Client</div></div></div>
+    </div>
+    <div class="test-card reveal">
+      <div class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <blockquote>"My lash extensions are incredible. Maya is so precise and the results last for weeks. The salon itself is absolutely beautiful and the team makes you feel so welcome the moment you walk in."</blockquote>
+      <div class="test-author"><div class="test-av">AR</div><div><div class="test-name">Aisha R.</div><div class="test-role">Lash Extension Client</div></div></div>
+    </div>
+    <div class="test-card reveal">
+      <div class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <blockquote>"Lumière did the makeup for my entire bridal party and every single one of us was in tears at how beautiful we looked. Professional, patient, and genuinely talented. I cannot recommend them highly enough."</blockquote>
+      <div class="test-author"><div class="test-av">EL</div><div><div class="test-name">Emily L.</div><div class="test-role">Bridal Makeup Client</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <h2>Ready to <em>Glow?</em></h2>
+  <p>Book your appointment online in seconds, chat with Bella our AI assistant, or call us directly. New clients receive 15% off their first visit.</p>
+  <div class="cta-btns">
+    <a href="contact.html" class="btn-white">Book an Appointment</a>
+    <a href="#" class="btn-outline-white" onclick="event.preventDefault(); openBella();">Chat with Bella</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-name">Lumi<span>&egrave;re</span> Beauty</div>
+      <p class="footer-desc">South Yarra's award-winning beauty salon. Hair, skin, nails, lashes, and wellness since 2014.</p>
+    </div>
+    <div class="footer-col"><h5>Services</h5><ul><li><a href="services.html">Hair</a></li><li><a href="services.html">Skin and Facials</a></li><li><a href="services.html">Brows and Lashes</a></li><li><a href="services.html">Nails</a></li><li><a href="services.html">Massage</a></li></ul></div>
+    <div class="footer-col"><h5>Salon</h5><ul><li><a href="about.html">About Us</a></li><li><a href="about.html">Our Team</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="contact.html">Contact</a></li><li><a href="contact.html">Gift Vouchers</a></li></ul></div>
+    <div class="footer-col"><h5>Contact</h5><ul><li><a href="#">(03) 9876 4321</a></li><li><a href="#">hello@lumierebeauty.com.au</a></li><li><a href="#">12 Blossom Lane, South Yarra</a></li><li><a href="#">Mon&ndash;Fri from 9am</a></li><li><a href="#">Sat&ndash;Sun from 8am</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>2026 Lumi&egrave;re Beauty. All rights reserved.</span>
+    <span>Privacy Policy &middot; Booking Terms</span>
+  </div>
+</footer>
+
+<!-- BELLA CHATBOT -->
+<div id="bella-widget">
+  <div id="bella-box">
+    <div id="bella-head">
+      <div class="bella-av">B</div>
+      <div style="flex:1">
+        <div class="bella-head-name">Bella &nbsp;&middot;&nbsp; Lumi&egrave;re Beauty</div>
+        <div class="bella-head-sub">Online &mdash; Beauty Assistant</div>
+      </div>
+    </div>
+    <div id="bella-msgs"></div>
+    <div id="bella-foot">
+      <input id="bella-input" type="text" placeholder="Ask about services, booking, prices..." autocomplete="off" />
+      <button id="bella-send" aria-label="Send">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+    <div class="bella-powered">Lumi&egrave;re Beauty &nbsp;&middot;&nbsp; Always Here for You</div>
+  </div>
+  <button id="bella-launcher" aria-label="Chat with Bella">
+    <svg class="ic-chat" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+    <svg class="ic-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    <div class="bella-badge">1</div>
+  </button>
+</div>
+
+<script src="bella.js"></script>
+<script>
+  // Nav scroll
+  window.addEventListener("scroll", function(){ document.getElementById("navbar").classList.toggle("scrolled", window.scrollY > 20); });
+  // Hamburger
+  document.getElementById("hamburger").addEventListener("click", function(){ document.getElementById("mobileNav").classList.toggle("open"); });
+  // Scroll reveal
+  new IntersectionObserver(function(entries){ entries.forEach(function(e){ if(e.isIntersecting) e.target.classList.add("visible"); }); },{ threshold:0.12 }).observe || document.querySelectorAll(".reveal").forEach(function(el){
+    new IntersectionObserver(function(entries){ entries.forEach(function(e){ if(e.isIntersecting) e.target.classList.add("visible"); }); },{ threshold:0.12 }).observe(el);
+  });
+  document.querySelectorAll(".reveal").forEach(function(el){
+    new IntersectionObserver(function(entries){ entries.forEach(function(e){ if(e.isIntersecting) e.target.classList.add("visible"); }); },{ threshold:0.12 }).observe(el);
+  });
+</script>
+</body>
+</html>

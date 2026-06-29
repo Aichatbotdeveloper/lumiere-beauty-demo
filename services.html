@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services — Lumière Beauty Salon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    .page-hero { margin-top: 72px; background: var(--rose-pale); padding: 72px 5vw 56px; text-align: center; border-bottom: 1px solid var(--border); }
+    .page-hero .sec-h2 { font-size: clamp(2.2rem,5vw,3.6rem); }
+    .page-hero p { font-size: 0.95rem; color: var(--mid); max-width: 500px; margin: 14px auto 0; line-height: 1.85; }
+    .breadcrumb { display: flex; gap: 8px; align-items: center; justify-content: center; font-size: 0.72rem; color: var(--muted); margin-bottom: 16px; letter-spacing: 0.06em; }
+    .breadcrumb a { color: var(--rose); }
+
+    .services-page { padding: 80px 5vw; background: white; }
+    .svc-section { margin-bottom: 72px; display: grid; grid-template-columns: 1fr 2fr; gap: 60px; align-items: start; padding-bottom: 72px; border-bottom: 1px solid var(--border); }
+    .svc-section:last-child { border-bottom: none; margin-bottom: 0; }
+    .svc-section-img { border-radius: 16px; overflow: hidden; height: 320px; position: relative; }
+    .svc-section-img img { width: 100%; height: 100%; object-fit: cover; }
+    .svc-section-label { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--rose); margin-bottom: 8px; }
+    .svc-section-title { font-family: var(--serif); font-size: 1.8rem; color: var(--charcoal); margin-bottom: 12px; }
+    .svc-section-title em { font-style: italic; color: var(--rose); }
+    .svc-section-desc { font-size: 0.85rem; color: var(--mid); line-height: 1.85; margin-bottom: 24px; }
+    .price-list { display: flex; flex-direction: column; gap: 0; }
+    .price-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--border); }
+    .price-row:last-child { border-bottom: none; }
+    .price-row-name { font-size: 0.84rem; color: var(--charcoal); }
+    .price-row-price { font-size: 0.84rem; font-weight: 600; color: var(--rose); white-space: nowrap; }
+    .price-from { font-size: 0.65rem; color: var(--muted); font-weight: 400; }
+    .svc-cta { margin-top: 22px; }
+
+    .packages-section { padding: 80px 5vw; background: var(--rose-pale); }
+    .pkg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
+    .pkg-card { background: white; border-radius: 16px; padding: 36px 28px; border-top: 3px solid var(--rose); transition: transform 0.3s, box-shadow 0.3s; }
+    .pkg-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(196,118,138,0.15); }
+    .pkg-name { font-family: var(--serif); font-size: 1.25rem; color: var(--charcoal); margin-bottom: 8px; }
+    .pkg-includes { font-size: 0.78rem; color: var(--mid); line-height: 1.8; margin-bottom: 18px; }
+    .pkg-price { display: flex; align-items: baseline; gap: 8px; margin-top: auto; }
+    .pkg-price strong { font-family: var(--serif); font-size: 1.6rem; color: var(--rose); }
+    .pkg-price span { font-size: 0.72rem; color: var(--muted); text-decoration: line-through; }
+    .pkg-save { display: inline-block; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green, #1a7a4a); background: #e8f5ee; padding: 3px 8px; border-radius: 4px; margin-top: 8px; }
+
+    @media (max-width: 1024px) { .svc-section { grid-template-columns: 1fr; } .svc-section-img { height: 240px; } .pkg-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 640px) { .pkg-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<nav id="navbar">
+  <div class="nav-brand"><div class="nav-brand-name">Lumi<span>&egrave;re</span> Beauty</div><div class="nav-brand-tag">South Yarra &middot; Est. 2014</div></div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html" class="active">Services</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Book Now</a>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+<nav class="mobile-nav" id="mobileNav">
+  <a href="index.html">Home</a><a href="services.html">Services</a><a href="gallery.html">Gallery</a><a href="about.html">About</a><a href="contact.html">Contact &amp; Book</a>
+</nav>
+
+<div class="page-hero">
+  <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Services</div>
+  <div class="sec-label">What We Offer</div>
+  <h1 class="sec-h2">Our <em>Services</em></h1>
+  <p>From precision hair colour to transformative facials and expert lash extensions — all in one beautiful salon in the heart of South Yarra.</p>
+</div>
+
+<section class="services-page">
+
+  <div class="svc-section reveal">
+    <div class="svc-section-img"><img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=600&q=80&fit=crop&crop=top" alt="Hair Services" /></div>
+    <div>
+      <div class="svc-section-label">Service 01</div>
+      <h2 class="svc-section-title"><em>Hair</em> Services</h2>
+      <p class="svc-section-desc">Our senior stylists specialise in precision cuts, colour correction, balayage, highlights, and extensions. We use professional-grade colour brands including Wella, Redken, and Olaplex. All colour services include a complimentary Olaplex bond treatment.</p>
+      <div class="price-list">
+        <div class="price-row"><span class="price-row-name">Women's Cut and Style</span><span class="price-row-price"><span class="price-from">from </span>$85</span></div>
+        <div class="price-row"><span class="price-row-name">Men's Cut</span><span class="price-row-price"><span class="price-from">from </span>$55</span></div>
+        <div class="price-row"><span class="price-row-name">Blow Dry and Style</span><span class="price-row-price"><span class="price-from">from </span>$65</span></div>
+        <div class="price-row"><span class="price-row-name">Full Hair Colour</span><span class="price-row-price"><span class="price-from">from </span>$180</span></div>
+        <div class="price-row"><span class="price-row-name">Balayage and Highlights</span><span class="price-row-price"><span class="price-from">from </span>$220</span></div>
+        <div class="price-row"><span class="price-row-name">Keratin Treatment</span><span class="price-row-price"><span class="price-from">from </span>$280</span></div>
+        <div class="price-row"><span class="price-row-name">Hair Extensions (consultation)</span><span class="price-row-price"><span class="price-from">from </span>$150</span></div>
+      </div>
+      <div class="svc-cta"><a href="contact.html" class="btn-rose">Book Hair Service</a></div>
+    </div>
+  </div>
+
+  <div class="svc-section reveal">
+    <div class="svc-section-img"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80&fit=crop" alt="Skin Treatments" /></div>
+    <div>
+      <div class="svc-section-label">Service 02</div>
+      <h2 class="svc-section-title">Skin and <em>Facial Treatments</em></h2>
+      <p class="svc-section-desc">Our licensed aestheticians use medical-grade products to treat all skin concerns including acne, pigmentation, fine lines, dehydration, and sensitivity. We carry Aspect, Dermalogica, and SkinCeuticals.</p>
+      <div class="price-list">
+        <div class="price-row"><span class="price-row-name">Express Facial</span><span class="price-row-price"><span class="price-from">from </span>$95</span></div>
+        <div class="price-row"><span class="price-row-name">Signature Lumi&egrave;re Facial</span><span class="price-row-price"><span class="price-from">from </span>$145</span></div>
+        <div class="price-row"><span class="price-row-name">Hydrafacial</span><span class="price-row-price"><span class="price-from">from </span>$195</span></div>
+        <div class="price-row"><span class="price-row-name">Chemical Peel</span><span class="price-row-price"><span class="price-from">from </span>$165</span></div>
+        <div class="price-row"><span class="price-row-name">Microdermabrasion</span><span class="price-row-price"><span class="price-from">from </span>$135</span></div>
+        <div class="price-row"><span class="price-row-name">LED Light Therapy</span><span class="price-row-price"><span class="price-from">from </span>$85</span></div>
+        <div class="price-row"><span class="price-row-name">Dermaplaning</span><span class="price-row-price"><span class="price-from">from </span>$110</span></div>
+      </div>
+      <div class="svc-cta"><a href="contact.html" class="btn-rose">Book Skin Treatment</a></div>
+    </div>
+  </div>
+
+  <div class="svc-section reveal">
+    <div class="svc-section-img"><img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=600&q=80&fit=crop" alt="Brows and Lashes" /></div>
+    <div>
+      <div class="svc-section-label">Service 03</div>
+      <h2 class="svc-section-title"><em>Brows</em> and Lashes</h2>
+      <p class="svc-section-desc">Our brow and lash specialists are certified in all lash extension techniques and brow design. We use only premium, hypoallergenic lash adhesives. Patch testing required 48 hours before first lash extension appointment.</p>
+      <div class="price-list">
+        <div class="price-row"><span class="price-row-name">Brow Shaping and Wax</span><span class="price-row-price"><span class="price-from">from </span>$35</span></div>
+        <div class="price-row"><span class="price-row-name">Brow Tint</span><span class="price-row-price"><span class="price-from">from </span>$28</span></div>
+        <div class="price-row"><span class="price-row-name">Lash Lift and Tint</span><span class="price-row-price"><span class="price-from">from </span>$115</span></div>
+        <div class="price-row"><span class="price-row-name">Classic Lash Extensions</span><span class="price-row-price"><span class="price-from">from </span>$145</span></div>
+        <div class="price-row"><span class="price-row-name">Hybrid Lash Extensions</span><span class="price-row-price"><span class="price-from">from </span>$185</span></div>
+        <div class="price-row"><span class="price-row-name">Volume Lash Extensions</span><span class="price-row-price"><span class="price-from">from </span>$210</span></div>
+        <div class="price-row"><span class="price-row-name">Lash Fill</span><span class="price-row-price"><span class="price-from">from </span>$75</span></div>
+      </div>
+      <div class="svc-cta"><a href="contact.html" class="btn-rose">Book Brows and Lashes</a></div>
+    </div>
+  </div>
+
+  <div class="svc-section reveal">
+    <div class="svc-section-img"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=80&fit=crop" alt="Nail Services" /></div>
+    <div>
+      <div class="svc-section-label">Service 04</div>
+      <h2 class="svc-section-title"><em>Nail</em> Services</h2>
+      <p class="svc-section-desc">Our nail technicians use premium gel and acrylic brands with strict hygiene standards — all implements sterilised between every client. OPI and Gelish colour ranges available.</p>
+      <div class="price-list">
+        <div class="price-row"><span class="price-row-name">Manicure</span><span class="price-row-price"><span class="price-from">from </span>$45</span></div>
+        <div class="price-row"><span class="price-row-name">Gel Manicure</span><span class="price-row-price"><span class="price-from">from </span>$65</span></div>
+        <div class="price-row"><span class="price-row-name">Pedicure</span><span class="price-row-price"><span class="price-from">from </span>$65</span></div>
+        <div class="price-row"><span class="price-row-name">Gel Pedicure</span><span class="price-row-price"><span class="price-from">from </span>$85</span></div>
+        <div class="price-row"><span class="price-row-name">Nail Extensions (acrylic)</span><span class="price-row-price"><span class="price-from">from </span>$110</span></div>
+        <div class="price-row"><span class="price-row-name">Gel Extensions</span><span class="price-row-price"><span class="price-from">from </span>$120</span></div>
+        <div class="price-row"><span class="price-row-name">Nail Art</span><span class="price-row-price"><span class="price-from">from </span>$10/nail</span></div>
+      </div>
+      <div class="svc-cta"><a href="contact.html" class="btn-rose">Book Nail Service</a></div>
+    </div>
+  </div>
+
+  <div class="svc-section reveal">
+    <div class="svc-section-img"><img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=600&q=80&fit=crop" alt="Massage" /></div>
+    <div>
+      <div class="svc-section-label">Service 05</div>
+      <h2 class="svc-section-title">Massage and <em>Wellness</em></h2>
+      <p class="svc-section-desc">Our qualified massage therapists offer therapeutic and relaxation treatments. Pregnancy massage available from the second trimester. Deep tissue ideal for muscular tension and sports recovery.</p>
+      <div class="price-list">
+        <div class="price-row"><span class="price-row-name">Relaxation Massage (60 min)</span><span class="price-row-price"><span class="price-from">from </span>$110</span></div>
+        <div class="price-row"><span class="price-row-name">Deep Tissue Massage (60 min)</span><span class="price-row-price"><span class="price-from">from </span>$120</span></div>
+        <div class="price-row"><span class="price-row-name">Hot Stone Massage</span><span class="price-row-price"><span class="price-from">from </span>$135</span></div>
+        <div class="price-row"><span class="price-row-name">Pregnancy Massage</span><span class="price-row-price"><span class="price-from">from </span>$115</span></div>
+        <div class="price-row"><span class="price-row-name">Couples Massage</span><span class="price-row-price"><span class="price-from">from </span>$220</span></div>
+        <div class="price-row"><span class="price-row-name">Back and Shoulder Treatment</span><span class="price-row-price"><span class="price-from">from </span>$85</span></div>
+      </div>
+      <div class="svc-cta"><a href="contact.html" class="btn-rose">Book Massage</a></div>
+    </div>
+  </div>
+
+</section>
+
+<section class="packages-section">
+  <div class="sec-header reveal" style="text-align:center">
+    <div class="sec-label" style="text-align:center">Best Value</div>
+    <h2 class="sec-h2" style="text-align:center">Our Pamper <em>Packages</em></h2>
+    <div class="gold-line center"></div>
+  </div>
+  <div class="pkg-grid">
+    <div class="pkg-card reveal">
+      <div class="pkg-name">The Lumi&egrave;re Pamper</div>
+      <p class="pkg-includes">Signature Facial &bull; 60 min Relaxation Massage &bull; Gel Manicure &bull; Complimentary Glass of Champagne</p>
+      <div class="pkg-price"><strong>$295</strong><span>$350</span></div>
+      <div class="pkg-save">Save $55</div>
+    </div>
+    <div class="pkg-card reveal">
+      <div class="pkg-name">The Glow Package</div>
+      <p class="pkg-includes">Hydrafacial &bull; Lash Lift and Tint &bull; Brow Shape and Tint &bull; Express Scalp Massage</p>
+      <div class="pkg-price"><strong>$295</strong><span>$340</span></div>
+      <div class="pkg-save">Save $45</div>
+    </div>
+    <div class="pkg-card reveal">
+      <div class="pkg-name">Monthly Membership</div>
+      <p class="pkg-includes">1 Facial per month &bull; 1 Massage per month &bull; 20% off all other services &bull; Priority booking</p>
+      <div class="pkg-price"><strong>$99</strong><span style="text-decoration:none;font-size:0.8rem;color:var(--muted)">/month</span></div>
+      <div class="pkg-save">Most Popular</div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:40px;"><a href="contact.html" class="btn-rose">Book a Package</a></div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div><div class="footer-brand-name">Lumi<span>&egrave;re</span> Beauty</div><p class="footer-desc">South Yarra's award-winning beauty salon. Hair, skin, nails, lashes, and wellness since 2014.</p></div>
+    <div class="footer-col"><h5>Services</h5><ul><li><a href="services.html">Hair</a></li><li><a href="services.html">Skin and Facials</a></li><li><a href="services.html">Brows and Lashes</a></li><li><a href="services.html">Nails</a></li><li><a href="services.html">Massage</a></li></ul></div>
+    <div class="footer-col"><h5>Salon</h5><ul><li><a href="about.html">About Us</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="contact.html">Contact</a></li><li><a href="contact.html">Gift Vouchers</a></li></ul></div>
+    <div class="footer-col"><h5>Contact</h5><ul><li><a href="#">(03) 9876 4321</a></li><li><a href="#">hello@lumierebeauty.com.au</a></li><li><a href="#">12 Blossom Lane, South Yarra</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>2026 Lumi&egrave;re Beauty. All rights reserved.</span><span>Privacy Policy &middot; Booking Terms</span></div>
+</footer>
+
+<div id="bella-widget">
+  <div id="bella-box">
+    <div id="bella-head"><div class="bella-av">B</div><div style="flex:1"><div class="bella-head-name">Bella &nbsp;&middot;&nbsp; Lumi&egrave;re Beauty</div><div class="bella-head-sub">Online &mdash; Beauty Assistant</div></div></div>
+    <div id="bella-msgs"></div>
+    <div id="bella-foot"><input id="bella-input" type="text" placeholder="Ask about services, booking, prices..." autocomplete="off" /><button id="bella-send" aria-label="Send"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button></div>
+    <div class="bella-powered">Lumi&egrave;re Beauty &nbsp;&middot;&nbsp; Always Here for You</div>
+  </div>
+  <button id="bella-launcher" aria-label="Chat with Bella">
+    <svg class="ic-chat" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+    <svg class="ic-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    <div class="bella-badge">1</div>
+  </button>
+</div>
+<script src="bella.js"></script>
+<script>
+  window.addEventListener("scroll", function(){ document.getElementById("navbar").classList.toggle("scrolled", window.scrollY > 20); });
+  document.getElementById("hamburger").addEventListener("click", function(){ document.getElementById("mobileNav").classList.toggle("open"); });
+  document.querySelectorAll(".reveal").forEach(function(el){ new IntersectionObserver(function(entries){ entries.forEach(function(e){ if(e.isIntersecting) e.target.classList.add("visible"); }); },{ threshold:0.1 }).observe(el); });
+</script>
+</body>
+</html>

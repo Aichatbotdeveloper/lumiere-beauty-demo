@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact & Book — Lumière Beauty Salon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    .page-hero { margin-top: 72px; background: var(--rose-pale); padding: 72px 5vw 56px; text-align: center; border-bottom: 1px solid var(--border); }
+    .page-hero .sec-h2 { font-size: clamp(2.2rem,5vw,3.6rem); }
+    .page-hero p { font-size: 0.95rem; color: var(--mid); max-width: 500px; margin: 14px auto 0; line-height: 1.85; }
+    .breadcrumb { display: flex; gap: 8px; align-items: center; justify-content: center; font-size: 0.72rem; color: var(--muted); margin-bottom: 16px; letter-spacing: 0.06em; }
+    .breadcrumb a { color: var(--rose); }
+
+    .contact-section { padding: 80px 5vw; background: white; }
+    .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; max-width: 1100px; margin: 0 auto; }
+    .contact-info h2 { font-family: var(--serif); font-size: 1.8rem; color: var(--charcoal); margin-bottom: 10px; }
+    .contact-info h2 em { font-style: italic; color: var(--rose); }
+    .contact-info p { font-size: 0.88rem; color: var(--mid); line-height: 1.85; margin-top: 14px; margin-bottom: 32px; }
+    .info-blocks { display: flex; flex-direction: column; gap: 20px; }
+    .info-block { display: flex; gap: 16px; align-items: flex-start; padding: 20px; background: var(--rose-pale); border-radius: 12px; }
+    .info-block-icon { width: 40px; height: 40px; background: var(--rose-lt); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+    .info-block h4 { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rose); margin-bottom: 6px; }
+    .info-block p { font-size: 0.83rem; color: var(--mid); line-height: 1.75; margin: 0; }
+    .info-block a { color: var(--rose); }
+
+    .booking-form { background: var(--rose-pale); border-radius: 20px; padding: 40px 36px; }
+    .booking-form h3 { font-family: var(--serif); font-size: 1.5rem; color: var(--charcoal); margin-bottom: 6px; }
+    .booking-form p { font-size: 0.8rem; color: var(--muted); margin-bottom: 28px; }
+    .form-field { margin-bottom: 18px; }
+    .form-field label { display: block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); margin-bottom: 7px; }
+    .form-field input, .form-field select, .form-field textarea {
+      width: 100%; padding: 12px 14px; border: 1.5px solid var(--border);
+      border-radius: 10px; font-family: var(--sans); font-size: 0.88rem;
+      color: var(--charcoal); background: white; outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--rose); }
+    .form-field textarea { resize: vertical; min-height: 90px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .btn-submit { width: 100%; background: var(--rose); color: white; padding: 14px; border-radius: 24px; border: none; font-family: var(--sans); font-size: 0.84rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: background 0.2s; margin-top: 8px; }
+    .btn-submit:hover { background: var(--rose-dk); }
+    .form-note { font-size: 0.68rem; color: var(--muted); text-align: center; margin-top: 12px; line-height: 1.6; }
+    .form-success { display: none; text-align: center; padding: 40px 20px; }
+    .form-success .success-icon { font-size: 2.5rem; margin-bottom: 14px; }
+    .form-success h4 { font-family: var(--serif); font-size: 1.4rem; color: var(--charcoal); margin-bottom: 8px; }
+    .form-success p { font-size: 0.85rem; color: var(--mid); line-height: 1.8; }
+
+    .gift-section { padding: 80px 5vw; background: var(--cream); }
+    .gift-inner { max-width: 800px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+    .gift-img { border-radius: 16px; overflow: hidden; height: 320px; }
+    .gift-img img { width: 100%; height: 100%; object-fit: cover; }
+    .gift-text p { font-size: 0.88rem; color: var(--mid); line-height: 1.85; margin-top: 14px; }
+    .gift-text .btn-rose { margin-top: 24px; }
+
+    .map-section { padding: 0; height: 400px; background: var(--rose-pale); display: flex; align-items: center; justify-content: center; }
+    .map-placeholder { text-align: center; }
+    .map-placeholder svg { width: 48px; height: 48px; stroke: var(--rose); fill: none; stroke-width: 1.5; margin-bottom: 14px; }
+    .map-placeholder p { font-size: 0.88rem; color: var(--mid); }
+    .map-placeholder strong { font-family: var(--serif); font-size: 1.1rem; color: var(--charcoal); display: block; margin-bottom: 6px; }
+
+    @media (max-width: 1024px) { .contact-inner { grid-template-columns: 1fr; gap: 48px; } .gift-inner { grid-template-columns: 1fr; gap: 36px; } .gift-img { height: 240px; } }
+    @media (max-width: 640px) { .form-row { grid-template-columns: 1fr; } .booking-form { padding: 28px 20px; } }
+  </style>
+</head>
+<body>
+<nav id="navbar">
+  <div class="nav-brand"><div class="nav-brand-name">Lumi<span>&egrave;re</span> Beauty</div><div class="nav-brand-tag">South Yarra &middot; Est. 2014</div></div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="about.html">About</a></li><li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Book Now</a>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+<nav class="mobile-nav" id="mobileNav">
+  <a href="index.html">Home</a><a href="services.html">Services</a><a href="gallery.html">Gallery</a><a href="about.html">About</a><a href="contact.html">Contact &amp; Book</a>
+</nav>
+
+<div class="page-hero">
+  <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Contact</div>
+  <div class="sec-label">Book and Contact</div>
+  <h1 class="sec-h2">Let's Get You <em>Booked</em></h1>
+  <p>Book online, call us, or chat with Bella. New clients receive 15% off their first service.</p>
+</div>
+
+<section class="contact-section">
+  <div class="contact-inner">
+    <div class="contact-info reveal">
+      <h2>Get in <em>Touch</em></h2>
+      <div class="gold-line"></div>
+      <p>We would love to welcome you to Lumi&egrave;re Beauty. Book online using the form, call us during salon hours, or chat with Bella our AI assistant for instant answers and booking 24 hours a day.</p>
+      <div class="info-blocks">
+        <div class="info-block">
+          <div class="info-block-icon">&#x1F4DE;</div>
+          <div><h4>Phone</h4><p>(03) 9876 4321<br><a href="tel:0398764321">Click to call</a></p></div>
+        </div>
+        <div class="info-block">
+          <div class="info-block-icon">&#x2709;&#xFE0F;</div>
+          <div><h4>Email</h4><p><a href="mailto:hello@lumierebeauty.com.au">hello@lumierebeauty.com.au</a><br>We reply within 2 hours during business hours.</p></div>
+        </div>
+        <div class="info-block">
+          <div class="info-block-icon">&#x1F4CD;</div>
+          <div><h4>Location</h4><p>12 Blossom Lane, South Yarra VIC 3141<br>3 minutes from South Yarra station.</p></div>
+        </div>
+        <div class="info-block">
+          <div class="info-block-icon">&#x1F552;</div>
+          <div><h4>Hours</h4><p>Mon &amp; Tue: 9am &ndash; 6pm<br>Wed &ndash; Fri: 9am &ndash; 8pm<br>Sat: 8am &ndash; 6pm &nbsp;|&nbsp; Sun: 10am &ndash; 5pm</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="booking-form reveal">
+      <h3>Book an Appointment</h3>
+      <p>Fill in the form below and we will confirm your appointment within 2 hours.</p>
+      <div id="bookingForm">
+        <div class="form-row">
+          <div class="form-field"><label>First Name</label><input type="text" placeholder="Your first name" /></div>
+          <div class="form-field"><label>Last Name</label><input type="text" placeholder="Your last name" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-field"><label>Phone</label><input type="tel" placeholder="(03) 0000 0000" /></div>
+          <div class="form-field"><label>Email</label><input type="email" placeholder="your@email.com" /></div>
+        </div>
+        <div class="form-field">
+          <label>Service</label>
+          <select>
+            <option value="">Select a service</option>
+            <option>Hair Services</option>
+            <option>Skin and Facial Treatments</option>
+            <option>Brows and Lashes</option>
+            <option>Nail Services</option>
+            <option>Waxing</option>
+            <option>Massage and Body</option>
+            <option>Makeup</option>
+            <option>Packages</option>
+            <option>Not sure — help me choose</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-field"><label>Preferred Date</label><input type="date" /></div>
+          <div class="form-field">
+            <label>Preferred Time</label>
+            <select>
+              <option value="">Any time</option>
+              <option>Morning (9am&ndash;12pm)</option>
+              <option>Afternoon (12pm&ndash;4pm)</option>
+              <option>Evening (4pm&ndash;8pm)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field"><label>Additional Notes (optional)</label><textarea placeholder="Any special requests, skin concerns, or things we should know..."></textarea></div>
+        <button class="btn-submit" onclick="submitBooking()">Request Appointment</button>
+        <p class="form-note">&#x1F512; Your details are private and secure. A $30 deposit may be required for first-time clients. New clients receive 15% off their first visit.</p>
+      </div>
+      <div class="form-success" id="formSuccess">
+        <div class="success-icon">&#x1F338;</div>
+        <h4>Booking Request Received!</h4>
+        <p>Thank you for choosing Lumi&egrave;re Beauty. Our team will confirm your appointment within 2 hours. We look forward to welcoming you!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="map-section">
+  <div class="map-placeholder">
+    <svg viewBox="0 0 24 24"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+    <strong>12 Blossom Lane, South Yarra VIC 3141</strong>
+    <p>3 minutes walk from South Yarra station &nbsp;&bull;&nbsp; Free 2-hour street parking on Blossom Lane</p>
+  </div>
+</div>
+
+<section class="gift-section">
+  <div class="gift-inner">
+    <div class="gift-img reveal">
+      <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600&q=80&fit=crop" alt="Gift Vouchers" />
+    </div>
+    <div class="gift-text reveal">
+      <div class="sec-label">Gift the Experience</div>
+      <h2 class="sec-h2">Gift <em>Vouchers</em></h2>
+      <div class="gold-line"></div>
+      <p>Give the gift of Lumi&egrave;re. Our gift vouchers are available in any amount from $50 and never expire. Purchase in-salon, by phone, or online. Beautifully presented in our signature gift packaging.</p>
+      <p>Perfect for birthdays, Mother's Day, anniversaries, or any occasion that calls for a little luxury.</p>
+      <a href="tel:0398764321" class="btn-rose">Purchase a Gift Voucher</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div><div class="footer-brand-name">Lumi<span>&egrave;re</span> Beauty</div><p class="footer-desc">South Yarra's award-winning beauty salon. Hair, skin, nails, lashes, and wellness since 2014.</p></div>
+    <div class="footer-col"><h5>Services</h5><ul><li><a href="services.html">Hair</a></li><li><a href="services.html">Skin and Facials</a></li><li><a href="services.html">Brows and Lashes</a></li><li><a href="services.html">Nails</a></li><li><a href="services.html">Massage</a></li></ul></div>
+    <div class="footer-col"><h5>Salon</h5><ul><li><a href="about.html">About Us</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="contact.html">Contact</a></li><li><a href="contact.html">Gift Vouchers</a></li></ul></div>
+    <div class="footer-col"><h5>Contact</h5><ul><li><a href="#">(03) 9876 4321</a></li><li><a href="#">hello@lumierebeauty.com.au</a></li><li><a href="#">12 Blossom Lane, South Yarra</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>2026 Lumi&egrave;re Beauty. All rights reserved.</span><span>Privacy Policy &middot; Booking Terms</span></div>
+</footer>
+
+<div id="bella-widget">
+  <div id="bella-box">
+    <div id="bella-head"><div class="bella-av">B</div><div style="flex:1"><div class="bella-head-name">Bella &nbsp;&middot;&nbsp; Lumi&egrave;re Beauty</div><div class="bella-head-sub">Online &mdash; Beauty Assistant</div></div></div>
+    <div id="bella-msgs"></div>
+    <div id="bella-foot"><input id="bella-input" type="text" placeholder="Ask about services, booking, prices..." autocomplete="off" /><button id="bella-send" aria-label="Send"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button></div>
+    <div class="bella-powered">Lumi&egrave;re Beauty &nbsp;&middot;&nbsp; Always Here for You</div>
+  </div>
+  <button id="bella-launcher" aria-label="Chat with Bella">
+    <svg class="ic-chat" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+    <svg class="ic-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    <div class="bella-badge">1</div>
+  </button>
+</div>
+<script src="bella.js"></script>
+<script>
+  window.addEventListener("scroll", function(){ document.getElementById("navbar").classList.toggle("scrolled", window.scrollY > 20); });
+  document.getElementById("hamburger").addEventListener("click", function(){ document.getElementById("mobileNav").classList.toggle("open"); });
+  document.querySelectorAll(".reveal").forEach(function(el){ new IntersectionObserver(function(entries){ entries.forEach(function(e){ if(e.isIntersecting) e.target.classList.add("visible"); }); },{ threshold:0.1 }).observe(el); });
+  function submitBooking() {
+    document.getElementById("bookingForm").style.display = "none";
+    document.getElementById("formSuccess").style.display = "block";
+  }
+</script>
+</body>
+</html>

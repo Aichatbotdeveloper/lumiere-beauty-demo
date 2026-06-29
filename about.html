@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Lumière Beauty Salon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    .page-hero { margin-top: 72px; background: var(--rose-pale); padding: 72px 5vw 56px; text-align: center; border-bottom: 1px solid var(--border); }
+    .page-hero .sec-h2 { font-size: clamp(2.2rem,5vw,3.6rem); }
+    .page-hero p { font-size: 0.95rem; color: var(--mid); max-width: 500px; margin: 14px auto 0; line-height: 1.85; }
+    .breadcrumb { display: flex; gap: 8px; align-items: center; justify-content: center; font-size: 0.72rem; color: var(--muted); margin-bottom: 16px; letter-spacing: 0.06em; }
+    .breadcrumb a { color: var(--rose); }
+
+    .story-section { padding: 96px 5vw; background: white; }
+    .story-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; max-width: 1100px; margin: 0 auto; }
+    .story-img { border-radius: 20px; overflow: hidden; height: 520px; }
+    .story-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .story-text p { font-size: 0.9rem; color: var(--mid); line-height: 1.9; margin-top: 18px; }
+    .story-quote { border-left: 3px solid var(--rose); padding-left: 20px; margin-top: 28px; }
+    .story-quote blockquote { font-family: var(--serif); font-size: 1.15rem; font-style: italic; color: var(--charcoal); line-height: 1.65; }
+    .story-quote cite { display: block; font-size: 0.72rem; font-style: normal; color: var(--muted); margin-top: 10px; letter-spacing: 0.08em; }
+
+    .values-section { padding: 96px 5vw; background: var(--cream); }
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 56px; }
+    .value-card { background: white; padding: 36px 28px; border-radius: 16px; text-align: center; }
+    .value-icon { font-size: 2rem; margin-bottom: 16px; }
+    .value-card h3 { font-family: var(--serif); font-size: 1.2rem; color: var(--charcoal); margin-bottom: 10px; }
+    .value-card p { font-size: 0.82rem; color: var(--mid); line-height: 1.8; }
+
+    .team-section { padding: 96px 5vw; background: white; }
+    .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 56px; }
+    .team-card { border-radius: 16px; overflow: hidden; transition: transform 0.3s; }
+    .team-card:hover { transform: translateY(-4px); }
+    .team-img { height: 280px; overflow: hidden; }
+    .team-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.5s; }
+    .team-card:hover .team-img img { transform: scale(1.04); }
+    .team-info { padding: 20px; background: var(--rose-pale); }
+    .team-info h4 { font-family: var(--serif); font-size: 1.1rem; color: var(--charcoal); margin-bottom: 4px; }
+    .team-info .team-role { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rose); margin-bottom: 8px; display: block; }
+    .team-info p { font-size: 0.78rem; color: var(--mid); line-height: 1.7; }
+
+    .awards-section { padding: 72px 5vw; background: var(--charcoal); text-align: center; }
+    .awards-grid { display: flex; gap: 48px; justify-content: center; flex-wrap: wrap; margin-top: 40px; }
+    .award-item { text-align: center; }
+    .award-year { font-family: var(--serif); font-size: 1.6rem; color: var(--gold); font-style: italic; display: block; }
+    .award-name { font-size: 0.72rem; color: rgba(255,255,255,0.5); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 4px; }
+
+    @media (max-width: 1024px) { .story-inner { grid-template-columns: 1fr; gap: 48px; } .story-img { height: 360px; } .team-grid { grid-template-columns: 1fr 1fr; } .values-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 640px) { .values-grid { grid-template-columns: 1fr; } .team-grid { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+<nav id="navbar">
+  <div class="nav-brand"><div class="nav-brand-name">Lumi<span>&egrave;re</span> Beauty</div><div class="nav-brand-tag">South Yarra &middot; Est. 2014</div></div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="about.html" class="active">About</a></li><li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Book Now</a>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+<nav class="mobile-nav" id="mobileNav">
+  <a href="index.html">Home</a><a href="services.html">Services</a><a href="gallery.html">Gallery</a><a href="about.html">About</a><a href="contact.html">Contact &amp; Book</a>
+</nav>
+
+<div class="page-hero">
+  <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; About</div>
+  <div class="sec-label">Our Story</div>
+  <h1 class="sec-h2">About <em>Lumi&egrave;re</em></h1>
+  <p>A decade of transformations, a team built on passion, and a salon where every client is genuinely cared for.</p>
+</div>
+
+<section class="story-section">
+  <div class="story-inner">
+    <div class="story-img reveal">
+      <img src="https://picsum.photos/seed/isabelle/700/900" alt="Isabelle Laurent, Founder" />
+    </div>
+    <div class="story-text reveal">
+      <div class="sec-label">Founded 2014</div>
+      <h2 class="sec-h2">From a Dream to<br>South Yarra's <em>Best</em></h2>
+      <div class="gold-line"></div>
+      <p>Lumi&egrave;re Beauty was founded in 2014 by Isabelle Laurent, a master stylist with 12 years of experience in London and Paris. After working in some of Europe's most prestigious salons, Isabelle returned to Melbourne with a clear vision: to create a space where expert technique meets genuine warmth.</p>
+      <p>Starting with just three treatment rooms and a team of five, Lumi&egrave;re quickly became known for results that exceeded expectations and a culture of care that kept clients returning. Today, a decade later, our team of 14 specialists continues to honour that founding promise.</p>
+      <div class="story-quote">
+        <blockquote>"I wanted to build a salon where clients felt like they were visiting a friend who happened to be the best at what they do. A decade in, I think we have done that."</blockquote>
+        <cite>&mdash; Isabelle Laurent, Founder and Creative Director</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="values-section">
+  <div class="sec-header reveal" style="text-align:center">
+    <div class="sec-label" style="text-align:center">What We Stand For</div>
+    <h2 class="sec-h2" style="text-align:center">Our <em>Values</em></h2>
+    <div class="gold-line center"></div>
+  </div>
+  <div class="values-grid">
+    <div class="value-card reveal"><div class="value-icon">&#x2728;</div><h3>Excellence in Craft</h3><p>Every member of our team undergoes continuous education. We invest in training, certification, and staying at the cutting edge of our industry so our clients always receive the best.</p></div>
+    <div class="value-card reveal"><div class="value-icon">&#x1F49B;</div><h3>Genuine Care</h3><p>We remember your name, your coffee order, and what you said last time about your sister's wedding. Our clients are not appointments in a book — they are people we genuinely care about.</p></div>
+    <div class="value-card reveal"><div class="value-icon">&#x1F331;</div><h3>Conscious Beauty</h3><p>We choose product partners who share our commitment to sustainability. We use biodegradable materials, cruelty-free products where possible, and minimise waste at every step.</p></div>
+  </div>
+</section>
+
+<section class="team-section">
+  <div class="sec-header reveal" style="text-align:center">
+    <div class="sec-label" style="text-align:center">Our Team</div>
+    <h2 class="sec-h2" style="text-align:center">Meet the <em>Specialists</em></h2>
+    <div class="gold-line center"></div>
+  </div>
+  <div class="team-grid">
+    <div class="team-card reveal">
+      <div class="team-img"><img src="https://picsum.photos/seed/woman1/400/500" alt="Isabelle Laurent" /></div>
+      <div class="team-info"><h4>Isabelle Laurent</h4><span class="team-role">Founder &amp; Creative Director</span><p>Master stylist. 20 years experience. London and Paris trained. Specialist in colour correction and balayage.</p></div>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-img"><img src="https://picsum.photos/seed/woman2/400/500" alt="Maya Chen" /></div>
+      <div class="team-info"><h4>Maya Chen</h4><span class="team-role">Senior Lash and Brow Artist</span><p>Certified in all lash extension techniques. 7 years experience. Specialist in volume and mega-volume sets.</p></div>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-img"><img src="https://picsum.photos/seed/woman3/400/500" alt="Leila Amiri" /></div>
+      <div class="team-info"><h4>Leila Amiri</h4><span class="team-role">Lead Aesthetician</span><p>Skin specialist with 10 years clinical experience. Expert in Hydrafacial, chemical peels, and skin rejuvenation.</p></div>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-img"><img src="https://picsum.photos/seed/woman4/400/500" alt="Sophie Williams" /></div>
+      <div class="team-info"><h4>Sophie Williams</h4><span class="team-role">Nail Technician</span><p>Gel and acrylic specialist. Nail art expert. 5 years experience with a growing following on Instagram.</p></div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:40px;"><a href="contact.html" class="btn-rose">Book with Our Team</a></div>
+</section>
+
+<section class="awards-section">
+  <div class="sec-label" style="color:var(--gold)">Recognition</div>
+  <h2 style="font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.8rem);color:white;margin:10px 0;">Award-<em style="font-style:italic;color:var(--gold-lt)">Winning</em> Beauty</h2>
+  <div class="awards-grid">
+    <div class="award-item"><span class="award-year">2024</span><div class="award-name">Best Hair Salon<br>South Yarra Local Awards</div></div>
+    <div class="award-item"><span class="award-year">2023</span><div class="award-name">Top Beauty Salon<br>Melbourne Beauty Awards</div></div>
+    <div class="award-item"><span class="award-year">2022</span><div class="award-name">Excellence in Client Service<br>Australian Beauty Industry</div></div>
+    <div class="award-item"><span class="award-year">2021</span><div class="award-name">Best New Skin Clinic<br>South Yarra Business Awards</div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div><div class="footer-brand-name">Lumi<span>&egrave;re</span> Beauty</div><p class="footer-desc">South Yarra's award-winning beauty salon. Hair, skin, nails, lashes, and wellness since 2014.</p></div>
+    <div class="footer-col"><h5>Services</h5><ul><li><a href="services.html">Hair</a></li><li><a href="services.html">Skin and Facials</a></li><li><a href="services.html">Brows and Lashes</a></li><li><a href="services.html">Nails</a></li><li><a href="services.html">Massage</a></li></ul></div>
+    <div class="footer-col"><h5>Salon</h5><ul><li><a href="about.html">About Us</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="contact.html">Contact</a></li><li><a href="contact.html">Gift Vouchers</a></li></ul></div>
+    <div class="footer-col"><h5>Contact</h5><ul><li><a href="#">(03) 9876 4321</a></li><li><a href="#">hello@lumierebeauty.com.au</a></li><li><a href="#">12 Blossom Lane, South Yarra</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>2026 Lumi&egrave;re Beauty. All rights reserved.</span><span>Privacy Policy &middot; Booking Terms</span></div>
+</footer>
+
+<div id="bella-widget">
+  <div id="bella-box">
+    <div id="bella-head"><div class="bella-av">B</div><div style="flex:1"><div class="bella-head-name">Bella &nbsp;&middot;&nbsp; Lumi&egrave;re Beauty</div><div class="bella-head-sub">Online &mdash; Beauty Assistant</div></div></div>
+    <div id="bella-msgs"></div>
+    <div id="bella-foot"><input id="bella-input" type="text" placeholder="Ask about services, booking, prices..." autocomplete="off" /><button id="bella-send" aria-label="Send"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button></div>
+    <div class="bella-powered">Lumi&egrave;re Beauty &nbsp;&middot;&nbsp; Always Here for You</div>
+  </div>
+  <button id="bella-launcher" aria-label="Chat with Bella">
+    <svg class="ic-chat" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+    <svg class="ic-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    <div class="bella-badge">1</div>
+  </button>
+</div>
+<script src="bella.js"></script>
+<script>
+  window.addEventListener("scroll", function(){ document.getElementById("navbar").classList.toggle("scrolled", window.scrollY > 20); });
+  document.getElementById("hamburger").addEventListener("click", function(){ document.getElementById("mobileNav").classList.toggle("open"); });
+  document.querySelectorAll(".reveal").forEach(function(el){ new IntersectionObserver(function(entries){ entries.forEach(function(e){ if(e.isIntersecting) e.target.classList.add("visible"); }); },{ threshold:0.1 }).observe(el); });
+</script>
+</body>
+</html>
